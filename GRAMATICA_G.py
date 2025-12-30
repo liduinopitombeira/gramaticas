@@ -12,17 +12,17 @@ def gerar_D():
     return random.choice(notas)
 
 def gerar_S():
-    """Produção: S → D | D S"""
+    """ Produção: S → D | D S """
     if random.choice([True, False]):  # Decide se continua a derivação
-        return gerar_D() + " " + gerar_S()
+        return [gerar_D()] + gerar_S()
     else:
-        return gerar_D()
+        return [gerar_D()]
 
 def gerar_composicao():
     """Símbolo inicial: S"""
-    return gerar_S()
+    tokens = gerar_S()
+    return " ".join(tokens)
 
 if __name__ == "__main__":
     composicao = gerar_composicao()
     print("Composição gerada:", composicao)
-
